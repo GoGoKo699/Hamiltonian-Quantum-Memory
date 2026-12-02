@@ -91,7 +91,7 @@ This holds for either tester because all durations are fixed independently of th
 2e^{2x}\frac{S}{T}(x^2+mx).
 ```
 
-In the small-phase range $`0<x\le1/2`$, use the preparation test if $`m\le x`$. Spend half of $`T-S`$ on each rotation, giving $`|\theta|=|\psi|=|g|(T-S)/2`$. Its advantage is bounded below by a fixed multiple of $`x^2`$ when $`T\ge 2S`$. If $`m>x`$, use the test without preparation and take $`|\psi|=|g|(T-S)`$. Its advantage is bounded below by a fixed multiple of mx. In either case, taking a sufficiently large universal $`T_0`$ makes the score difference smaller than half the ideal advantage. The resulting physical score beats the classical ceiling by order $`x^2+mx`$. For $`x>1/2`$, use monotonicity in T and the constant gap at $`T=1/(2|g|)`$, choosing $`g_0`$ small enough that this horizon is at least $`T_0`$. At g=0 the exact classical simulator gives zero error.
+In the small-phase range $`0\lt x\le1/2`$, use the preparation test if $`m\le x`$. Spend half of $`T-S`$ on each rotation, giving $`|\theta|=|\psi|=|g|(T-S)/2`$. Its advantage is bounded below by a fixed multiple of $`x^2`$ when $`T\ge 2S`$. If $`m>x`$, use the test without preparation and take $`|\psi|=|g|(T-S)`$. Its advantage is bounded below by a fixed multiple of mx. In either case, taking a sufficiently large universal $`T_0`$ makes the score difference smaller than half the ideal advantage. The resulting physical score beats the classical ceiling by order $`x^2+mx`$. For $`x>1/2`$, use monotonicity in T and the constant gap at $`T=1/(2|g|)`$, choosing $`g_0`$ small enough that this horizon is at least $`T_0`$. At g=0 the exact classical simulator gives zero error.
 
 ## A repeated witness at the inverse-coupling time
 
