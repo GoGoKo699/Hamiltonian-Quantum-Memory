@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-11-13T11:20:25.021265+00:00",
+  "generated_at_utc": "2026-12-02T07:40:22.169155+00:00",
   "random_seed": 20261113,
   "tolerance": 2e-10,
   "environment": {
-    "python": "3.12.14",
+    "python": "3.12.16",
     "numpy": "2.3.5",
     "scipy": "1.17.0",
     "sympy": "1.14.0"
@@ -373,126 +373,180 @@
           "hard_horizon": 0.2,
           "initial_bath_rank": 1,
           "flagged_half_trace_distance": 0.00016170481430781517,
-          "duhamel_bound": 0.002
+          "duhamel_bound": 0.002,
+          "symmetry_bound": 0.002004697392826883,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.01,
           "hard_horizon": 1.0,
           "initial_bath_rank": 1,
           "flagged_half_trace_distance": 0.003510787682861573,
-          "duhamel_bound": 0.01
+          "duhamel_bound": 0.01,
+          "symmetry_bound": 0.010184640274065265,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.01,
           "hard_horizon": 3.0,
           "initial_bath_rank": 1,
           "flagged_half_trace_distance": 0.011611621372146183,
-          "duhamel_bound": 0.03
+          "duhamel_bound": 0.03,
+          "symmetry_bound": 0.0317854284000694,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.1,
           "hard_horizon": 0.2,
           "initial_bath_rank": 1,
           "flagged_half_trace_distance": 0.0016180650321620496,
-          "duhamel_bound": 0.020000000000000004
+          "duhamel_bound": 0.020000000000000004,
+          "symmetry_bound": 0.020777037329624673,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.1,
           "hard_horizon": 1.0,
           "initial_bath_rank": 1,
           "flagged_half_trace_distance": 0.035143985095652065,
-          "duhamel_bound": 0.1
+          "duhamel_bound": 0.1,
+          "symmetry_bound": 0.12121973211826459,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.1,
           "hard_horizon": 3.0,
           "initial_bath_rank": 1,
           "flagged_half_trace_distance": 0.11596425027794771,
-          "duhamel_bound": 0.30000000000000004
+          "duhamel_bound": 0.30000000000000004,
+          "symmetry_bound": 0.5214391830665798,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.4,
           "hard_horizon": 0.2,
           "initial_bath_rank": 1,
           "flagged_half_trace_distance": 0.006477830582877889,
-          "duhamel_bound": 0.08000000000000002
+          "duhamel_bound": 0.08000000000000002,
+          "symmetry_bound": 0.0933674355251112,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.4,
           "hard_horizon": 1.0,
           "initial_bath_rank": 1,
           "flagged_half_trace_distance": 0.13718205033799238,
-          "duhamel_bound": 0.4
+          "duhamel_bound": 0.4,
+          "symmetry_bound": 0.8245278159766217,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.4,
           "hard_horizon": 3.0,
           "initial_bath_rank": 1,
           "flagged_half_trace_distance": 0.4348871040748351,
-          "duhamel_bound": 1.0
+          "duhamel_bound": 1.0,
+          "symmetry_bound": 1.0,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.01,
           "hard_horizon": 0.2,
           "initial_bath_rank": 2,
           "flagged_half_trace_distance": 0.00014386411369003162,
-          "duhamel_bound": 0.002
+          "duhamel_bound": 0.002,
+          "symmetry_bound": 0.0015235083223024179,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.01,
           "hard_horizon": 1.0,
           "initial_bath_rank": 2,
           "flagged_half_trace_distance": 0.0030649888090978567,
-          "duhamel_bound": 0.01
+          "duhamel_bound": 0.01,
+          "symmetry_bound": 0.007759331358154371,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.01,
           "hard_horizon": 3.0,
           "initial_bath_rank": 2,
           "flagged_half_trace_distance": 0.009202043563270056,
-          "duhamel_bound": 0.03
+          "duhamel_bound": 0.03,
+          "symmetry_bound": 0.02436152842774245,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.1,
           "hard_horizon": 0.2,
           "initial_bath_rank": 2,
           "flagged_half_trace_distance": 0.0014327442936809783,
-          "duhamel_bound": 0.020000000000000004
+          "duhamel_bound": 0.020000000000000004,
+          "symmetry_bound": 0.015877425007722643,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.1,
           "hard_horizon": 1.0,
           "initial_bath_rank": 2,
           "flagged_half_trace_distance": 0.02999440422634693,
-          "duhamel_bound": 0.1
+          "duhamel_bound": 0.1,
+          "symmetry_bound": 0.09463881804712229,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.1,
           "hard_horizon": 3.0,
           "initial_bath_rank": 2,
           "flagged_half_trace_distance": 0.08880877916752772,
-          "duhamel_bound": 0.30000000000000004
+          "duhamel_bound": 0.30000000000000004,
+          "symmetry_bound": 0.42273820313731536,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.4,
           "hard_horizon": 0.2,
           "initial_bath_rank": 2,
           "flagged_half_trace_distance": 0.005645386132401541,
-          "duhamel_bound": 0.08000000000000002
+          "duhamel_bound": 0.08000000000000002,
+          "symmetry_bound": 0.07253626977736635,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.4,
           "hard_horizon": 1.0,
           "initial_bath_rank": 2,
           "flagged_half_trace_distance": 0.10836288373822839,
-          "duhamel_bound": 0.4
+          "duhamel_bound": 0.4,
+          "symmetry_bound": 0.6773932527867643,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         },
         {
           "g": 0.4,
           "hard_horizon": 3.0,
           "initial_bath_rank": 2,
           "flagged_half_trace_distance": 0.34780933310857565,
-          "duhamel_bound": 1.0
+          "duhamel_bound": 1.0,
+          "symmetry_bound": 1.0,
+          "diagonal_parity_residual": 0.0,
+          "coherence_parity_residual": 0.0
         }
       ],
       "scope": "One explicit adaptive two-interval instrument with sealed reference and all outcome flags retained; not optimization over testers or a finite-time memory formula."
@@ -523,6 +577,93 @@
       "D2_two_round_physical_bath_event": 0.09999999999999999,
       "D2_two_round_block_compressor_event": 0.024999999999999998,
       "scope": "Known prescribed block structure, not an algorithm inferring the decomposition; two actual controlled intervals and a finite repeated compression witness."
+    },
+    "finite_horizon_witness": {
+      "parked_rotation_operator_error": 1.3877787807814457e-17,
+      "diagonal_cases": [
+        {
+          "g": 0.0001,
+          "horizon": 20.0,
+          "hybrid_bell_pass": 0.5000003688142919,
+          "physical_bell_pass": 0.5000006920088388,
+          "physical_negated_g_pass": 0.5000006920088388,
+          "classicalized_cut_pass": 0.4999999913314917,
+          "strong_wait_remainder_bound": 3.15418419048924e-06
+        },
+        {
+          "g": 0.001,
+          "horizon": 20.0,
+          "hybrid_bell_pass": 0.5000368803070157,
+          "physical_bell_pass": 0.5000691969413713,
+          "physical_negated_g_pass": 0.5000691969413713,
+          "classicalized_cut_pass": 0.49999913309745886,
+          "strong_wait_remainder_bound": 0.0003269803481979912
+        },
+        {
+          "g": 0.0001,
+          "horizon": 100.0,
+          "hybrid_bell_pass": 0.5000212268462583,
+          "physical_bell_pass": 0.5000234349218807,
+          "physical_negated_g_pass": 0.5000234349218807,
+          "classicalized_cut_pass": 0.4999999913313238,
+          "strong_wait_remainder_bound": 1.6025285175052592e-05
+        },
+        {
+          "g": 0.001,
+          "horizon": 100.0,
+          "hybrid_bell_pass": 0.50211896963428,
+          "physical_bell_pass": 0.5023390373979119,
+          "physical_negated_g_pass": 0.5023390373979119,
+          "classicalized_cut_pass": 0.49999913142383423,
+          "strong_wait_remainder_bound": 0.0019185749660551505
+        },
+        {
+          "g": 0.0001,
+          "horizon": 400.0,
+          "hybrid_bell_pass": 0.5003843230978973,
+          "physical_bell_pass": 0.5003935944048395,
+          "physical_negated_g_pass": 0.5003935944048395,
+          "classicalized_cut_pass": 0.49999999132860506,
+          "strong_wait_remainder_bound": 6.806493387072957e-05
+        },
+        {
+          "g": 0.001,
+          "horizon": 400.0,
+          "hybrid_bell_pass": 0.5372272417844548,
+          "physical_bell_pass": 0.5381015757415164,
+          "physical_negated_g_pass": 0.5381015757415164,
+          "classicalized_cut_pass": 0.4999991051294904,
+          "strong_wait_remainder_bound": 0.01398348606243069
+        }
+      ],
+      "coherent_case": {
+        "g": 0.002,
+        "horizon": 81.2831853071796,
+        "coherence": 0.4999999999999999,
+        "hybrid_bell_pass": 0.5747190662367996,
+        "physical_bell_pass": 0.5778176364747147
+      },
+      "full_transfer_cases": [
+        {
+          "g": 0.02,
+          "round_time": 125.66370614359172,
+          "hybrid_bell_pass": 0.9999999999999998,
+          "physical_bell_pass": 0.996225227066132
+        },
+        {
+          "g": 0.02,
+          "round_time": 125.66370614359172,
+          "hybrid_bell_pass": 0.9999999999999998,
+          "physical_bell_pass": 0.9962252255288043
+        },
+        {
+          "g": 0.02,
+          "round_time": 125.66370614359172,
+          "hybrid_bell_pass": 0.9999999999999996,
+          "physical_bell_pass": 0.9962252271144444
+        }
+      ],
+      "scope": "Exact matrix exponentials for the full drift, explicit storage cut and averaged Bell outcomes. The adaptive all-testers bound and repeated conditional test use the analytical proof."
     }
   }
 }

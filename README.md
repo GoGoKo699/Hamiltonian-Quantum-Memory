@@ -33,6 +33,10 @@ The error uses half operational distance and is uniform over arbitrarily long **
 
 The proof combines an exact low-sector emulator with a repeated quantum transmission test. At each designated cut all accessible quantum carriers are erased; only a sealed test reference remains outside the emulator. A D-dimensional hidden memory has Bell overlap at most D/r in an r-dimensional test. This standard one-round bound, iterated under arbitrary classical histories, supplies the sharp converse.
 
+## When weak coupling becomes detectable
+
+For the qutrit–qubit drift in the [worked Hamiltonian example](science/examples.md), let x be the elapsed transverse angle $`|g|T`$ and m the initial bath coherence in the longitudinal basis. At weak coupling and above a fixed gate overhead, the optimal classical-emulation error is of order $`\min\{1,x^2+mx\}`$. The onset is quadratic for a diagonal bath and linear at fixed nonzero m. A port-only write–reset–read test reaches a fixed separation in time of order $`1/|g|`$. Repetition improves the separation exponentially in $`|g|T`$. [Finite-time law and charged protocol](science/finite-horizon.md)
+
 ## Read the science
 
 Start with the [connected scientific overview](science/README.md).
@@ -43,7 +47,7 @@ Start with the [connected scientific overview](science/README.md).
 | What is inherited from indirect-control theory? | [Control structure](science/control_structure.md) |
 | Why is the error exactly the omitted sector weight? | [Memory law and full proof](science/memory_law.md) |
 | When does arbitrary classical feedforward suffice? | [Classical boundary](science/classical_boundary.md) |
-| Can a weak coupling matter only at very long times? | [Examples and limiting order](science/examples.md) |
+| When does weak coupling reveal the quantum memory? | [Hamiltonian example](science/examples.md) and [finite-time law](science/finite-horizon.md) |
 | Which costs and consequences are established? | [Interpretation and resources](science/interpretation.md) |
 | How does the result compare with earlier work? | [Related work](references/related_work.md) and [bibliography](references/references.bib) |
 
@@ -68,7 +72,7 @@ The [worked storage experiment](learning/WORKED_EXAMPLE.md) follows a Bell pair 
 
 The theorem permits ideal local operations, exact resets, unrestricted finite laboratory ancillas and arbitrarily accurate control synthesis. A qubit port may be stabilized by one controllable laboratory qubit; that helper is erased at the memory cuts and is never an extra emulator port. All hidden persistent quantum systems count jointly toward the hard cap. No preshared entanglement or uncounted quantum side channel is supplied to an emulator.
 
-The unlimited-time qualifier is essential. In the explicit qutrit–qubit example, any nonzero transverse bath term makes classical-memory emulation maximally distinguishable over unrestricted time, while a classical stand-in remains close over a fixed short horizon. Efficient identification, shortest witness time, noisy controls, optimal finite-time memory, thermodynamic savings and hardware advantage are outside the established result.
+The all-time law applies to general finite static baths. The finite-time bounds concern the calibrated qutrit–qubit example and the dimension-one boundary. They bound the observation time up to constants under ideal local controls. Exact optimal durations, noisy controls, thermodynamic costs and a general finite-horizon law remain open.
 
 ## Purpose and contact
 

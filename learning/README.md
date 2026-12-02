@@ -6,7 +6,7 @@ The selected educational anchor is **John Watrous, *The Theory of Quantum Inform
 
 ## Start with a complete experiment
 
-The [worked example](WORKED_EXAMPLE.md) follows a Bell pair through storage, a full laboratory reset and retrieval. It gives every input, output and measured event. A hidden qubit passes its Bell test with probability one; any emulator retaining only classical information passes with probability at most one half. Repetition exposes the memory difference without assuming independent emulator behavior.
+The [worked example](WORKED_EXAMPLE.md) follows a Bell pair through storage, a full laboratory reset and retrieval. It gives every input, output and measured event. A hidden qubit passes its Bell test with probability one; any emulator retaining only classical information passes with probability at most one half. Repetition exposes the memory difference without assuming independent emulator behavior. In the [finite-time example](../science/finite-horizon.md), a qutrit can implement the storage test indirectly. Counting its control waits explains when a weak transverse bath term becomes visible.
 
 ## From the example to the result
 
@@ -20,10 +20,10 @@ The [30-milestone map](MILESTONES.md) develops two connected phases. The first t
 | Inspect the exact assumptions and simulator class | [Scientific model](../science/model.md) |
 | Separate inherited control theory from the new memory argument | [Control structure](../science/control_structure.md) and [memory-law proof](../science/memory_law.md) |
 | Understand what classical memory can reproduce | [Classical boundary](../science/classical_boundary.md) |
-| Check time limits and physical interpretation | [Examples](../science/examples.md) and [resource account](../science/interpretation.md) |
+| Check time limits and physical interpretation | [Examples](../science/examples.md), [finite-time storage test](../science/finite-horizon.md) and [resource account](../science/interpretation.md) |
 
 The textbook supplies quantum-information foundations. The control decomposition is an explicitly attributed research theorem, and the repeated-use memory law is proved in this repository. The learning material preserves that division. Its conceptual map does not claim to cover every specialist proof detail.
 
-The main result concerns ideal controls and arbitrarily long finite experiments. It determines a hard coherent-memory dimension, not the shortest experiment, a thermodynamic cost or the runtime of a classical numerical calculation.
+The general result concerns ideal controls and arbitrarily long finite experiments. It determines a hard coherent-memory dimension. The explicit qutrit–qubit model then gives a matching observation-time scale up to constants. Control hardware and thermodynamic costs are separate questions.
 
 [Repository overview](../README.md) · [Scientific overview](../science/README.md) · [Attribution](../references/related_work.md)

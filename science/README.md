@@ -10,14 +10,15 @@ The [memory law](memory_law.md) turns those facts into an exact answer. A simula
 
 The [classical boundary](classical_boundary.md) is the dimension-one case. For the complete controlled static-bath family, general classical feedforward suffices exactly when a classical common-cause realization already suffices. The statement includes the occupied-sector qualification for a nonfaithful initial bath and does not collapse the hierarchy for general multitime processes on fixed grids.
 
-The [examples](examples.md) give a weighted memory staircase and a fully controllable qutrit–qubit bath. They also prove the finite-time perturbation bound that keeps weak coupling separate from unrestricted observation. The [interpretation](interpretation.md) collects the resource account and physical consequence.
+The [examples](examples.md) give a weighted memory staircase and a fully controllable qutrit–qubit bath. The [finite-time law](finite-horizon.md) determines when the qutrit–qubit memory becomes detectable. Coherence in the initial bath controls the short-time power, and an explicit indirect storage protocol reaches the inverse-coupling observation scale. The [interpretation](interpretation.md) collects the resource account and physical consequence.
 
 | Reading goal | Route |
 | --- | --- |
 | Follow the mechanism | Model → control structure → memory law → classical boundary → examples → interpretation |
 | Check the theorem | Model’s quantifiers, control theorem transfer, one-round Schmidt-number lemma, repeated finite tester, approximation and horizon limit |
+| Check the finite-time onset | [Adaptive parity bound, storage protocol and time ledger](finite-horizon.md) |
 | Inspect attribution | [Primary comparisons](../references/related_work.md) and [bibliography](../references/references.bib) |
 | Learn from the selected textbook | [Watrous route and worked example](../learning/README.md) |
 | Reproduce finite examples | [Verification](../verification/README.md) |
 
-The sharp tail law is the project’s operational addition. The algebraic classification, classical/quantum/irrelevant distinction, classical-assisted memory convention and Bell-overlap inequality are credited to their prior sources.
+The sharp tail law and the matched finite-time onset for the qutrit–qubit example are the project’s operational additions. The algebraic classification, classical/quantum/irrelevant distinction, classical-assisted memory convention and Bell-overlap inequality are credited to their prior sources.

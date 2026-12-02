@@ -83,4 +83,4 @@ A positive value of $`\epsilon_1^\infty`$ says that an arbitrarily accurate clas
 
 Consequently the limits of weak coupling and long observation need not commute. The [memory law](memory_law.md) preserves that distinction: its horizon statement is a limit without a universal convergence rate.
 
-The [qutrit–qubit example](examples.md) has $`\epsilon_1^\infty=1`$ at every nonzero bath-rotation strength, while a classical stand-in has finite-horizon error at most the strength times $`T`$. It makes the scope of the structural boundary explicit.
+The [qutrit–qubit example](examples.md) has $`\epsilon_1^\infty=1`$ at every nonzero bath-rotation strength, while a classical stand-in has finite-horizon error at most the strength times $`T`$. The [matched time law](finite-horizon.md) gives the sharper initial-coherence dependence and a physical witness for this drift.
