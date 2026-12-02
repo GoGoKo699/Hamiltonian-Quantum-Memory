@@ -86,7 +86,7 @@ and $`\epsilon_D(T)`$ is nondecreasing with $`T`$. No uniform bound on intervent
 \lim_{T\to\infty}\epsilon_D(T)=q_D.
 ```
 
-It does not identify $`\epsilon_D(T)`$ at a specified finite time, or a universal convergence rate.
+The [qutrit–qubit finite-time result](finite-horizon.md) gives matching order bounds for D=1 in that explicit family. The general convergence statement leaves the finite-time optimum and a universal convergence rate open.
 
 ## What is charged and what is concluded
 

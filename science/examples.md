@@ -79,7 +79,7 @@ d_T(\mathsf P_{H_g},\mathsf P_{H_0})
 \le\min\{1,|g|T\}.
 ```
 
-The zero-transverse model has an exact classical-memory realization, so it is also a classical approximation to the nonzero-transverse process with this error over a fixed horizon. Its unrestricted-time error tends to one by the theorem. Thus an arbitrarily weak nonzero bath term can be negligible during a fixed experiment and decisive over unrestricted time. The order of limits is material; no uniform finite-time memory threshold is inferred.
+The zero-transverse model has an exact classical-memory realization, so it is also a classical approximation to the nonzero-transverse process with this error over a fixed horizon. Its unrestricted-time error tends to one by the theorem. Thus an arbitrarily weak nonzero bath term can be negligible during a fixed experiment and decisive over unrestricted time. The [finite-time law](finite-horizon.md) supplies matching finite-horizon bounds for this family and resolves the role of the initial bath coherence.
 
 ## A classical bath need not be memoryless
 

@@ -262,18 +262,18 @@ Throughout, $`Q_j`$ denotes a controllable bath factor of dimension $`r_j`$, $`p
 
 ### M28 — Weak coupling during a fixed experiment
 
-**Central question:** Why can maximal all-time classical-emulation error coexist with a good short-time classical model?
+**Central question:** When does the weak transverse term become visible to a port experiment?
 
-- **Understanding target:** Apply the perturbation bound $`d_T(P_{H_g},P_{H_0})\le\min\{1,|g|T\}`$ and explain the noncommuting weak-coupling and long-time limits.
-- **Dependencies and story role:** Combines M23 and M27; prevents a structural theorem from being promoted into an efficient diagnostic.
-- **Conceptual connection:** Unitary-channel continuity controls a fixed elapsed-time budget, while the repeated witness permits a time budget that depends on coupling and desired separation.
-- **Source pointers:** Watrous §3.3.2 foundations; [finite-time proof](../science/examples.md#finite-time-proximity-survives); [finite-time caution](../science/classical_boundary.md#finite-time-caution).
+- **Understanding target:** Use bath Z conjugation to explain why the initial diagonal part contributes at order $`(gT)^2`$ and initial coherence can contribute at order $`|g|T`$. Trace those powers through the charged write–reset–read circuit.
+- **Dependencies and story role:** Combines M15, M23 and M27. The full reset keeps the same memory bottleneck when the idle horizon is charged.
+- **Conceptual connection:** The bath can rotate while the port is parked in the zero-coupling level. A conditional rotation converts part of the stored bath coherence into reference–port Bell overlap.
+- **Source pointers:** Watrous §3.3.2 foundations; [adaptive time bound and physical circuit](../science/finite-horizon.md); [finite matrix checks](../verification/README.md#finite-horizon-witness).
 
 ### M29 — What is inherited and what is added
 
 **Central question:** What consequential statement remains after the closest ingredients are credited?
 
-- **Understanding target:** Attribute Kato's control classification, Koashi–Imoto's information decomposition, Bisio's memory framework and the Bell-overlap bound; identify the sharp weighted all-time error law and repeated operational converse as the addition.
+- **Understanding target:** Attribute Kato's control classification, Koashi–Imoto's information decomposition, Bisio's memory framework and the Bell-overlap bound; identify the weighted all-time error law, repeated converse and explicit finite-horizon bounds as the additions.
 - **Dependencies and story role:** Integrates M11–M28; locates the contribution in its actual literature and model.
 - **Conceptual connection:** A new use of established structure can answer a different operational question, but does not create a new decomposition or settle passive-snapshot memory detection.
 - **Source pointers:** [primary comparisons](../references/related_work.md); [proof attribution](../science/memory_law.md#attribution-and-scope); [Hamiltonian-conjecture relation](../science/classical_boundary.md#relation-to-the-hamiltonian-conjecture); [anchor bridge](WATROUS_BRIDGE.md).
@@ -282,7 +282,7 @@ Throughout, $`Q_j`$ denotes a controllable bath factor of dimension $`r_j`$, $`p
 
 **Central question:** Which coherent part of a static bath must survive in any universal physical emulator, and within what limits?
 
-- **Understanding target:** Connect the factor decomposition, original quantum port, sealed-reference reset test, adaptive repetition, exact tail frontier, classical boundary, active-state qualification and finite-time warning in one explanation.
+- **Understanding target:** Connect the factor decomposition, original quantum port, sealed-reference reset test, adaptive repetition, exact tail frontier, classical boundary, active-state qualification and finite-time crossover in one explanation.
 - **Dependencies and story role:** Integrates M13–M29 and the background model; closes the narrative phase with the supported contribution and its scope.
 - **Conceptual connection:** The result prices a hidden coherent carrier under ideal complete control and unrestricted finite duration; it supplies neither classical computational hardness nor an efficient control, communication, thermodynamic or hardware advantage.
 - **Source pointers:** [scientific overview](../science/README.md); [memory theorem](../science/memory_law.md); [interpretation and resources](../science/interpretation.md); [worked example](WORKED_EXAMPLE.md).

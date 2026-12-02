@@ -88,6 +88,6 @@ An emulator can also reproduce every sector with $`r_j\leq D`$ exactly and repla
 \epsilon_D^\infty(H,\tau)=q_D.
 ```
 
-Each chosen tester is finite, but approaching the tail can require longer experiments and more accurate control. The theorem does not supply a universal witness time. The [worked example](WORKED_EXAMPLE.md) makes the storage cut explicit; [the scientific examples](../science/examples.md) show why a weak bath term can be negligible at fixed time and decisive over unrestricted time.
+Each chosen tester is finite, but approaching the tail can require longer experiments and more accurate control. The general theorem leaves the witness time open. The [worked example](WORKED_EXAMPLE.md) makes the storage cut explicit. In the [finite-time proof](../science/finite-horizon.md), conjugating by a bath Pauli separates the first two orders of channel perturbation. The same Bell-overlap ceiling holds after a physical storage cut, so the port-only circuit turns those orders into a matching distinction.
 
 [Learning route](README.md) · [Milestone map](MILESTONES.md) · [Sources and attribution](../references/related_work.md)

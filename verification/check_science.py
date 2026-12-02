@@ -320,13 +320,141 @@ def check_perturbation(rng):
                 # Distinct classical measurement outcomes are orthogonal output flags.
                 error = sum(trace_distance(a, b) for a, b in zip(target, stand_in))
                 bound = min(1.0, abs(g) * time)
+                diagonal = np.diag(np.diag(tau))
+                off_diagonal = tau - diagonal
+                diagonal_plus = adaptive_outputs(g, time, diagonal, controls)
+                diagonal_minus = adaptive_outputs(-g, time, diagonal, controls)
+                coherence_plus = adaptive_outputs(g, time, off_diagonal, controls)
+                coherence_minus = adaptive_outputs(-g, time, off_diagonal, controls)
+                diagonal_parity = sum(trace_distance(a, b) for a, b in zip(diagonal_plus, diagonal_minus))
+                coherence_parity = sum(trace_distance(a, -b) for a, b in zip(coherence_plus, coherence_minus))
+                x = abs(g) * time
+                symmetry_bound = min(1.0, (np.expm1(2 * x) - 2 * x) / 2 + abs(tau[0, 1]) * np.expm1(2 * x))
                 checked("adaptive hard-horizon perturbation bound", error <= bound + TOL)
+                checked("adaptive bath parity", max(diagonal_parity, coherence_parity) < TOL)
+                checked("adaptive symmetry-refined bound", error <= symmetry_bound + TOL)
                 checked("instrument output trace", abs(sum(np.trace(a) for a in target) - 1) < TOL)
                 rows.append({"g": g, "hard_horizon": time, "initial_bath_rank": initial_rank,
-                             "flagged_half_trace_distance": error, "duhamel_bound": bound})
+                             "flagged_half_trace_distance": error, "duhamel_bound": bound,
+                             "symmetry_bound": symmetry_bound, "diagonal_parity_residual": diagonal_parity,
+                             "coherence_parity_residual": coherence_parity})
     checked("perturbation experiment is nontrivial", max(x["flagged_half_trace_distance"] for x in rows) > 1e-3)
     return {"cases": rows,
             "scope": "One explicit adaptive two-interval instrument with sealed reference and all outcome flags retained; not optimization over testers or a finite-time memory formula."}
+
+
+def controlled_phase_wait(g):
+    """Restrict the full qutrit drift and local phase to its invariant 0, 1 levels."""
+    x = np.array([[0, 1], [1, 0]])
+    z = np.diag([1, -1])
+    h = kron(np.diag([-1, 0, 1]), z) + g * kron(np.eye(3), x)
+    full = kron(np.diag([1, 1, 1j]), np.eye(2)) @ expm(-1j * np.pi / 2 * h)
+    checked("logical port subspace is invariant", np.linalg.norm(full[:2, 2:]) < TOL)
+    return full[2:, 2:]
+
+
+def parked_rotation_check(g, duration):
+    """Check the full port, working-qutrit and bath map on every allowed input."""
+    x = np.array([[0, 1], [1, 0]])
+    z = np.diag([1, -1])
+    h = kron(np.diag([-1, 0, 1]), np.eye(3), z) + g * kron(np.eye(3), np.eye(3), x)
+    swap = swap_matrix([3, 3, 2], 0, 1)
+    parked = np.eye(3)[:, 1:2]
+    embed = kron(np.eye(3), parked, np.eye(2))
+    expect = kron(np.eye(3), parked, expm(-1j * g * duration * x))
+    actual = swap @ expm(-1j * duration * h) @ swap @ embed
+    return float(np.linalg.norm(actual - expect, ord=2))
+
+
+def finite_horizon_score(g, theta, psi, tau, *, prepare_bath, full_drift, cut_dephase=False):
+    """Propagate subnormalized density matrices through the actual reset and tested event."""
+    identity = np.eye(2)
+    x = np.array([[0, 1], [1, 0]])
+    hadamard = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+    phase = controlled_phase_wait(g if full_drift else 0)
+    rotor = kron(identity, expm(-1j * psi / 2 * x))
+    port_hadamard = kron(hadamard, identity)
+    read = kron(identity, phase @ rotor @ phase @ rotor @ port_hadamard @ phase @ port_hadamard)
+    bath_rotation = expm(-1j * theta * x)
+    bath_inputs = [tau]
+    if prepare_bath:
+        prepared = phase @ kron(pure(hadamard[:, 0]), tau) @ phase.conj().T
+        bath_inputs = []
+        for j in (0, 1):
+            outcome = kron(hadamard[:, j:j+1].conj().T, identity)
+            bath_inputs.append(outcome @ prepared @ outcome.conj().T)
+
+    write = kron(identity, phase)
+    scores, probabilities = [], []
+    for j, bath_input in enumerate(bath_inputs):
+        bath_prepared = bath_rotation @ bath_input @ bath_rotation.conj().T
+        written = write @ kron(bell(2), bath_prepared) @ write.conj().T
+        if prepare_bath:
+            coherence = (-1)**j * np.cos(theta) * np.sin(theta) * np.sin(psi)
+        else:
+            coherence = -1j * tau[0, 1] * np.sin(psi)
+        relative_phase = np.exp(-1j * np.angle(coherence))
+        for b in (0, 1):
+            # The X outcome is read, the old port is discarded and a fresh |0> is supplied.
+            project = kron(identity, pure(hadamard[:, b]), identity)
+            after_reset = reset_factor(project @ written @ project, [2, 2, 2], 1)
+            if cut_dephase:
+                z_bath = kron(identity, identity, np.diag([1, -1]))
+                after_reset = (after_reset + z_bath @ after_reset @ z_bath) / 2
+            returned = partial_trace(read @ after_reset @ read.conj().T, [2, 2, 2], [0, 1])
+            first = kron(hadamard[:, b], [1, 0]).ravel()
+            second = kron(hadamard[:, 1-b], [0, 1]).ravel()
+            bell_projector = pure(first + relative_phase * second)
+            scores.append(float(np.trace(bell_projector @ returned).real))
+            probabilities.append(float(np.trace(returned).real))
+    checked("finite-horizon tester keeps every branch", abs(sum(probabilities) - 1) < TOL)
+    return sum(scores)
+
+
+def check_finite_horizon():
+    strong_duration = 5 * np.pi / 2
+    mixed = np.eye(2) / 2
+    coherent = pure([1, 1j])
+    rows = []
+    parked_error = parked_rotation_check(0.03, 1.24)
+    checked("parked rotation with working register", parked_error < TOL)
+    for horizon in (20.0, 100.0, 400.0):
+        for g in (1e-4, 1e-3):
+            theta = psi = g * (horizon - strong_duration) / 2
+            hybrid = finite_horizon_score(g, theta, psi, mixed, prepare_bath=True, full_drift=False)
+            physical = finite_horizon_score(g, theta, psi, mixed, prepare_bath=True, full_drift=True)
+            reverse = finite_horizon_score(-g, -theta, -psi, mixed, prepare_bath=True, full_drift=True)
+            classical = finite_horizon_score(g, theta, psi, mixed, prepare_bath=True, full_drift=True, cut_dephase=True)
+            x = g * horizon
+            error_bound = 2 * np.exp(2 * x) * strong_duration / horizon * x**2
+            checked("quadratic hybrid score", abs(hybrid - (0.5 + np.cos(theta) * np.sin(theta)**2)) < TOL)
+            checked("physical score parity", abs(physical - reverse) < TOL)
+            checked("full-drift quadratic remainder", abs(physical - hybrid) <= error_bound + TOL)
+            checked("physical quadratic contrast and classicalized cut", physical > 0.5 + TOL and classical <= 0.5 + TOL)
+            rows.append({"g": g, "horizon": horizon, "hybrid_bell_pass": hybrid,
+                         "physical_bell_pass": physical, "physical_negated_g_pass": reverse,
+                         "classicalized_cut_pass": classical, "strong_wait_remainder_bound": error_bound})
+
+    g, psi = 0.002, 0.15
+    hybrid = finite_horizon_score(g, 0.0, psi, coherent, prepare_bath=False, full_drift=False)
+    physical = finite_horizon_score(g, 0.0, psi, coherent, prepare_bath=False, full_drift=True)
+    checked("coherent hybrid score", abs(hybrid - (0.5 + abs(coherent[0, 1]) * np.sin(psi))) < TOL)
+    checked("nonzero coherent physical contrast", physical > 0.5 + TOL)
+    coherent_case = {"g": g, "horizon": 2 * np.pi + psi / g, "coherence": abs(coherent[0, 1]),
+                     "hybrid_bell_pass": hybrid, "physical_bell_pass": physical}
+
+    g, theta, psi = 0.02, np.pi / 4, np.pi / 2
+    full_cases = []
+    for tau in (mixed, pure([0, 1]), coherent):
+        hybrid = finite_horizon_score(g, theta, psi, tau, prepare_bath=True, full_drift=False)
+        physical = finite_horizon_score(g, theta, psi, tau, prepare_bath=True, full_drift=True)
+        checked("ideal full transfer", abs(hybrid - 1) < TOL)
+        checked("full-drift pass threshold", physical >= 1 - g * strong_duration - TOL >= 0.75)
+        full_cases.append({"g": g, "round_time": strong_duration + 3 * np.pi / (4 * g),
+                           "hybrid_bell_pass": hybrid, "physical_bell_pass": physical})
+    return {"parked_rotation_operator_error": parked_error, "diagonal_cases": rows,
+            "coherent_case": coherent_case, "full_transfer_cases": full_cases,
+            "scope": "Exact matrix exponentials for the full drift, explicit storage cut and averaged Bell outcomes. The adaptive all-testers bound and repeated conditional test use the analytical proof."}
 
 
 def check_sector_weights(rng):
@@ -398,7 +526,8 @@ def main():
                            ("dimension_bound", lambda: check_dimension_bound(rng)),
                            ("exact_lie_closure", check_lie_closure),
                            ("finite_time_perturbation", lambda: check_perturbation(rng)),
-                           ("weighted_sectors", lambda: check_sector_weights(rng))):
+                           ("weighted_sectors", lambda: check_sector_weights(rng)),
+                           ("finite_horizon_witness", check_finite_horizon)):
         report["checks"][name] = function()
         print(f"PASS {name}", flush=True)
     report["status"] = "passed"
